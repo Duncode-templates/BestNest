@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BannerAdSlot, NativeAdBlock, useGlobalAdScript } from './components/AdSlot';
+import {
+  BannerAdSlot,
+  BannerAdStrip,
+  NativeAdBlock,
+  useGlobalAdScript,
+} from './components/AdSlot';
 import { CuriositiesSection } from './components/CuriositiesSection';
 import { FactGeneratorHero } from './components/FactGeneratorHero';
 import { NotebookSection } from './components/NotebookSection';
@@ -338,30 +343,27 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {/* Top responsive leaderboard */}
-        <div className="bg-canvas pt-4 pb-2 border-b border-hairline">
-          <div className="hidden md:flex justify-center">
-            <BannerAdSlot adKey="801b860778b747a59dfae6a947c40244" width={728} height={90} />
-          </div>
-          <div className="flex md:hidden justify-center">
-            <BannerAdSlot adKey="9a973538de7914d04c7931d564032dc6" width={320} height={50} />
-          </div>
+        {/* Top 160x300 banner strip */}
+        <div className="bg-canvas py-4 border-b border-hairline">
+          <BannerAdStrip count={4} />
         </div>
 
         {/* Desktop side skyscrapers flanking main content on wide screens */}
         <div className="relative">
           <aside
-            aria-label="Left advertisement"
-            className="hidden 2xl:flex fixed left-4 top-24 z-20"
+            aria-label="Left advertisements"
+            className="hidden 2xl:flex flex-col gap-4 fixed left-4 top-24 z-20"
           >
-            <BannerAdSlot adKey="c170f2c7a40a9d878dfa99a6d2f44d98" width={160} height={600} />
+            <BannerAdSlot />
+            <BannerAdSlot showLabel={false} />
           </aside>
 
           <aside
-            aria-label="Right advertisement"
-            className="hidden 2xl:flex fixed right-4 top-24 z-20"
+            aria-label="Right advertisements"
+            className="hidden 2xl:flex flex-col gap-4 fixed right-4 top-24 z-20"
           >
-            <BannerAdSlot adKey="c170f2c7a40a9d878dfa99a6d2f44d98" width={160} height={600} />
+            <BannerAdSlot />
+            <BannerAdSlot showLabel={false} />
           </aside>
 
           <FactGeneratorHero
@@ -389,6 +391,9 @@ export default function App() {
 
           <div className="bg-canvas border-b border-hairline">
             <NativeAdBlock />
+            <div className="pb-6">
+              <BannerAdStrip count={4} />
+            </div>
           </div>
 
           <OnThisDaySection
@@ -405,12 +410,7 @@ export default function App() {
           />
 
           <div className="bg-canvas py-5 border-b border-hairline">
-            <div className="hidden md:flex justify-center">
-              <BannerAdSlot adKey="801b860778b747a59dfae6a947c40244" width={728} height={90} />
-            </div>
-            <div className="flex md:hidden justify-center">
-              <BannerAdSlot adKey="9a973538de7914d04c7931d564032dc6" width={320} height={50} />
-            </div>
+            <BannerAdStrip count={4} />
           </div>
 
           <CuriositiesSection
@@ -435,12 +435,7 @@ export default function App() {
           />
 
           <div className="bg-surface py-5 border-b border-hairline">
-            <div className="hidden md:flex justify-center">
-              <BannerAdSlot adKey="801b860778b747a59dfae6a947c40244" width={728} height={90} />
-            </div>
-            <div className="flex md:hidden justify-center">
-              <BannerAdSlot adKey="9a973538de7914d04c7931d564032dc6" width={320} height={50} />
-            </div>
+            <BannerAdStrip count={4} />
           </div>
 
           <NotebookSection
@@ -449,6 +444,10 @@ export default function App() {
             onClearAll={() => setSavedItems([])}
             onOpenDeepDive={handleOpenDeepDive}
           />
+
+          <div className="bg-canvas py-5 border-b border-hairline">
+            <BannerAdStrip count={4} />
+          </div>
         </div>
       </main>
 
